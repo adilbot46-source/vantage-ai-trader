@@ -22,17 +22,16 @@ jobs:
       - name: Extract Android project
         run: |
           unzip -q vantage_ai_trader_android_source.zip -d source
-          ls -la source
-          test -f source/android/gradlew
+          ls -R source | head -100
 
       - name: Build APK
         run: |
-          chmod +x source/android/gradlew
-          cd source/android
+          cd source/vantage_ai_trader_android/android
+          chmod +x gradlew
           ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Vantage-Demo-APK
-          path: source/android/app/build/outputs/apk/debug/*.apk
+          path: source/vantage_ai_trader_android/android/app/build/outputs/apk/debug/*.apk
